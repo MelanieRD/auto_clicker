@@ -1,0 +1,198 @@
+import { Button, VerticalBox, LineEdit, HorizontalBox, GridBox, ComboBox, CheckBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+   
+    GridLayout {
+        
+        Row{
+            Rectangle {
+                width: 500px;
+                height: 60px;
+                border-color: gray;
+                border-width: 1px;
+              
+           
+                Text {
+                    x:0; y:0;
+                    text: "Click Interval";
+                    color: white;
+                    font-size: 12px;
+                }
+                    HorizontalBox {
+                        alignment: center;
+                        padding-top: 20px;
+                      
+                    Text {text: "hours"; color: white; vertical-alignment: center;}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    Text {text: "mins"; color: white; vertical-alignment: center;}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    Text {text: "secs"; color: white; vertical-alignment: center;}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    Text {text: "milliseconds"; color: white; vertical-alignment: center;}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                   
+                }
+                    
+            }
+        }
+
+
+        Row{  
+            GridBox {
+            
+            Rectangle {
+
+                Text {
+                    x: 0; y: 0;
+                    text: "Click Options";
+                    color: white;
+                    font-size: 12px;
+                }
+          
+                height: 100px;
+                width: 210px;
+                border-color: gray;
+                border-width: 1px;
+
+               
+                
+                VerticalBox {
+                    padding-top: 30px;
+                    HorizontalBox {
+                        padding: 0;
+                        Text {text: "Mouse button:"; color: white; font-size: 12px;}
+                        ComboBox {
+                            width: 100px;
+                            model: ["Left", "Right", "Middle"];
+                        }
+                    }
+                    HorizontalBox {
+                        padding: 0;
+                        Text {text: "Click type:"; color: white; font-size: 12px;}
+                        ComboBox {
+                            width: 100px;
+                            model: ["Single", "Double"];
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+              
+                height: 100px;
+                border-color: gray;
+                border-width: 1px;
+
+                Text {
+                    y: 0; x: 0;
+                    text: "Click Repeat";
+                    color: white;
+                    font-size: 12px;         
+                }
+                
+                VerticalBox {
+                    padding-top: 30px;
+                    HorizontalBox {
+                        padding: 0;
+                        CheckBox {checked: false;}
+                        Text {text: "Repeat"; color: white; font-size: 12px; vertical-alignment: center;}
+                        LineEdit {width: 30px; text: "1"; }
+                        Text {text: "times"; color: white; font-size: 12px; vertical-alignment: center;}
+                    }
+                    HorizontalBox {
+                        padding: 0;
+                        CheckBox {checked: true;}
+                        Text {text: "Repeat until stopped"; color: white; font-size: 12px;}
+                    }
+                }
+            }
+        }}
+
+
+        Row{
+            
+            
+            Rectangle {
+            width: 500px;
+            height: 150px;
+            border-color: gray;
+            border-width: 1px;
+        
+       
+            Text {
+                x:0; y:0;
+                text: "Cursor Position";
+                color: white;
+                font-size: 12px;
+            }
+
+            VerticalBox {
+              padding-top: 0;
+                
+                
+
+                HorizontalBox {
+                    padding-top: 30px;
+                    padding: 0;
+                    CheckBox {checked: true;}
+                    Text {text: "Current mouse location"; color: white; font-size: 12px;}
+                }
+                HorizontalBox {
+                   
+                    padding: 0;
+                    CheckBox {checked: false;}
+                    Text {text: "Pick locations"; color: white; font-size: 12px; vertical-alignment: center; width: 100px;}
+
+                    HorizontalBox {
+                    alignment: center;
+                    Text {text: "X:"; color: white; font-size: 12px; vertical-alignment: center;}
+                    LineEdit {placeholder-text: "0"; width: 30px;}
+                    Text {text: "Y:"; color: white; font-size: 12px; vertical-alignment: center;}
+                    LineEdit {placeholder-text: "0"; width: 30px;}
+
+                    Button {text: "Add ( x , y )";}
+                    Button {text: "Pick from screen";}
+                    }
+                }
+
+                HorizontalBox {
+                    padding: 0;
+                    alignment: center;
+                    Text {text: "Picks saves"; vertical-alignment: center;}
+                    LineEdit {text: "0"; width: 30px; height: 20px;}
+                    Button {text: "Clear";}
+                }
+
+                
+            }
+        }}
+
+        Row{
+            
+            
+            Rectangle {
+            width: 500px;
+            height: 70px;
+            
+            GridBox {
+               
+            Button {text: "Start (F6)";}
+            Button {text: "Stop (F6)";}
+        
+            Button {text: "Help (Github)";}
+            }
+          
+            }
+
+        }
+        Row{
+
+            Rectangle {
+                Text {text: "≽^•⩊•^≼  Melycoconut  ฅ^>⩊<^ฅ ";}
+            }
+        }
+    }
+
+   
+    
+}

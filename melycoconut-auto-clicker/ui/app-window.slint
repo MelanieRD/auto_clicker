@@ -1,6 +1,21 @@
 import { Button, VerticalBox, LineEdit, HorizontalBox, GridBox, ComboBox, CheckBox } from "std-widgets.slint";
 
 export component AppWindow inherits Window {
+        callback add_coords;
+        callback pick_coords;
+        callback start_clicker;
+        callback stop_clicker;
+        callback clear_button;
+
+        //interval
+        in-out property <string> hours: 0;
+        in-out property <string> mins: 0;
+        in-out property <string> secs: 0;
+        in-out property <string> ms: 0;
+
+
+        
+
    
     GridLayout {
         
@@ -21,15 +36,14 @@ export component AppWindow inherits Window {
                     HorizontalBox {
                         alignment: center;
                         padding-top: 20px;
-                      
                     Text {text: "hours"; color: white; vertical-alignment: center;}
-                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0"; input-type: number;  text <=> root.hours; }
                     Text {text: "mins"; color: white; vertical-alignment: center;}
-                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0"; input-type: number;  text <=> root.mins;}
                     Text {text: "secs"; color: white; vertical-alignment: center;}
-                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0"; input-type: number; text <=> root.secs;}
                     Text {text: "milliseconds"; color: white; vertical-alignment: center;}
-                    LineEdit {width: 50px; height: 30px; placeholder-text: "0";}
+                    LineEdit {width: 50px; height: 30px; placeholder-text: "0"; input-type: number;  text <=> root.ms;}
                    
                 }
                     
@@ -150,8 +164,8 @@ export component AppWindow inherits Window {
                     Text {text: "Y:"; color: white; font-size: 12px; vertical-alignment: center;}
                     LineEdit {placeholder-text: "0"; width: 30px;}
 
-                    Button {text: "Add ( x , y )";}
-                    Button {text: "Pick from screen";}
+                    Button {text: "Add ( x , y )"; clicked => {root.add_coords();}}
+                    Button {text: "Pick from screen"; clicked => {root.pick_coords();}}
                     }
                 }
 
@@ -160,7 +174,7 @@ export component AppWindow inherits Window {
                     alignment: center;
                     Text {text: "Picks saves"; vertical-alignment: center;}
                     LineEdit {text: "0"; width: 30px; height: 20px;}
-                    Button {text: "Clear";}
+                    Button {text: "Clear"; clicked => {root.clear_button();}}
                 }
 
                 
@@ -176,8 +190,8 @@ export component AppWindow inherits Window {
             
             GridBox {
                
-            Button {text: "Start (F6)";}
-            Button {text: "Stop (F6)";}
+            Button {text: "Start (F6)"; clicked => {root.start_clicker()}}
+            Button {text: "Stop (F7)"; clicked => {root.stop_clicker()}}
         
             Button {text: "Help (Github)";}
             }

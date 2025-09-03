@@ -13,10 +13,16 @@ export component AppWindow inherits Window {
         in-out property <string> secs: 0;
         in-out property <string> ms: 0;
 
+        //
+        in-out property <string> pick_saved_counter: 0;
 
-        
+        //combobox mouse button type;
 
-   
+        in-out property <string> mouse_button_type: "Left";
+        in-out property <string> click_type: "Single";
+
+        in-out property <string> times:1;
+
     GridLayout {
         
         Row{
@@ -78,6 +84,7 @@ export component AppWindow inherits Window {
                         ComboBox {
                             width: 100px;
                             model: ["Left", "Right", "Middle"];
+                            current-value <=> root.mouse_button_type;
                         }
                     }
                     HorizontalBox {
@@ -86,6 +93,7 @@ export component AppWindow inherits Window {
                         ComboBox {
                             width: 100px;
                             model: ["Single", "Double"];
+                            current-value <=> root.click_type;
                         }
                     }
                 }
@@ -110,8 +118,8 @@ export component AppWindow inherits Window {
                         padding: 0;
                         CheckBox {checked: false;}
                         Text {text: "Repeat"; color: white; font-size: 12px; vertical-alignment: center;}
-                        LineEdit {width: 30px; text: "1"; }
-                        Text {text: "times"; color: white; font-size: 12px; vertical-alignment: center;}
+                        LineEdit {width: 30px; placeholder-text: "1"; input-type: number; text<=> root.times; }
+                        Text {text: "times"; color: white; font-size: 12px; vertical-alignment: center; }
                     }
                     HorizontalBox {
                         padding: 0;
@@ -173,7 +181,7 @@ export component AppWindow inherits Window {
                     padding: 0;
                     alignment: center;
                     Text {text: "Picks saves"; vertical-alignment: center;}
-                    LineEdit {text: "0"; width: 30px; height: 20px;}
+                    LineEdit {placeholder-text: root.pick_saved_counter; width: 30px; height: 20px; text <=> root.pick_saved_counter;}
                     Button {text: "Clear"; clicked => {root.clear_button();}}
                 }
 

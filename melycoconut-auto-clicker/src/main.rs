@@ -54,7 +54,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                  interval = time::Duration::seconds(secs as i64)
                 + time::Duration::minutes(mins as i64)
                 + time::Duration::hours(hours as i64)
-                + time::Duration::milliseconds(ms as i64);
+                + time::Duration::milliseconds(ms as i64)
+                + time::Duration::milliseconds(30 as i64); //thats for the click 
 
                 println!("El autoclicker esperará por: {:?}", interval);
 
@@ -92,6 +93,48 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             mouse_coordenates(ui); 
             
     }});
+
+    // Radio button behavior for repeat options
+    ui.on_repeat_times_clicked({
+        let ui_handle = ui_weak.clone();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_repeat_times_selected(true);
+                ui.set_repeat_until_stopped_selected(false);
+            }
+        }
+    });
+
+    ui.on_repeat_until_stopped_clicked({
+        let ui_handle = ui_weak.clone();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_repeat_times_selected(false);
+                ui.set_repeat_until_stopped_selected(true);
+            }
+        }
+    });
+
+    // Radio button behavior for location options
+    ui.on_current_mouse_location_clicked({
+        let ui_handle = ui_weak.clone();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_current_mouse_location_selected(true);
+                ui.set_pick_locations_selected(false);
+            }
+        }
+    });
+
+    ui.on_pick_locations_clicked({
+        let ui_handle = ui_weak.clone();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_current_mouse_location_selected(false);
+                ui.set_pick_locations_selected(true);
+            }
+        }
+    });
     
     ui.run()?;
 

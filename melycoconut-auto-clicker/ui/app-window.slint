@@ -1,6 +1,10 @@
 import { Button, VerticalBox, LineEdit, HorizontalBox, GridBox, ComboBox, CheckBox } from "std-widgets.slint";
 
 export component AppWindow inherits Window {
+        title: "Melycoconut Clicker";
+        width: 500px;
+        height: 430px;
+        
         callback add_coords;
         callback pick_coords;
         callback start_clicker;
@@ -28,10 +32,10 @@ export component AppWindow inherits Window {
         in-out property <string> times:1;
 
         // Radio button states
-        in-out property <bool> repeat_times_selected: false;
-        in-out property <bool> repeat_until_stopped_selected: true;
-        in-out property <bool> current_mouse_location_selected: true;
-        in-out property <bool> pick_locations_selected: false;
+        in-out property <bool> repeat_times_selected: true;
+        in-out property <bool> repeat_until_stopped_selected: false;
+        in-out property <bool> current_mouse_location_selected: false;
+        in-out property <bool> pick_locations_selected: true;
 
     GridLayout {
         
@@ -134,7 +138,7 @@ export component AppWindow inherits Window {
                     HorizontalBox {
                         padding: 0;
                         CheckBox {checked <=> root.repeat_until_stopped_selected; toggled => {root.repeat_until_stopped_clicked();}}
-                        Text {text: "Repeat until stopped"; color: white; font-size: 12px;}
+                        Text {text: "Repeat until stopped (NOT READY YET)"; color: white; font-size: 12px;}
                     }
                 }
             }
@@ -167,7 +171,7 @@ export component AppWindow inherits Window {
                     padding-top: 30px;
                     padding: 0;
                     CheckBox {checked <=> root.current_mouse_location_selected; toggled => {root.current_mouse_location_clicked();}}
-                    Text {text: "Current mouse location"; color: white; font-size: 12px;}
+                    Text {text: "Current mouse location (NOT READY YET)"; color: white; font-size: 12px;}
                 }
                 HorizontalBox {
                    
